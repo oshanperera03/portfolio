@@ -1,7 +1,14 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 
-const Reveal = ({ children, direction = 'left', delay = 0, duration = 0.5, distance = 50, className = "" }) => {
+const Reveal = ({
+    children,
+    direction = 'left',
+    delay = 0,
+    duration = 0.55,
+    distance = 48,
+    className = '',
+}) => {
     const variants = {
         hidden: {
             opacity: 0,
@@ -20,11 +27,11 @@ const Reveal = ({ children, direction = 'left', delay = 0, duration = 0.5, dista
             variants={variants}
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: false, amount: 0.2 }}
+            viewport={{ once: false, amount: 0.15 }}
             transition={{
-                duration: duration,
-                delay: delay,
-                ease: "easeOut"
+                duration,
+                delay,
+                ease: [0.22, 1, 0.36, 1],
             }}
             className={`w-full ${className}`}
         >

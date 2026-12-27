@@ -5,7 +5,20 @@ export default {
     theme: {
         extend: {
             fontFamily: {
-                sans: ['Outfit', 'sans-serif'],
+                sans: ['Plus Jakarta Sans', 'system-ui', '-apple-system', 'sans-serif'],
+                mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+            },
+            colors: {
+                ink: {
+                    DEFAULT: '#0F172A',
+                    muted: '#475569',
+                    subtle: '#64748B',
+                },
+                accent: {
+                    DEFAULT: '#1D4ED8',
+                    hover: '#1E40AF',
+                    soft: '#EFF6FF',
+                },
             },
         },
     },

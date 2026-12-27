@@ -1,13 +1,15 @@
 import React, { useState, useEffect } from 'react';
 import { HashRouter as Router, Routes, Route } from 'react-router-dom';
 import { HelmetProvider } from 'react-helmet-async';
+import { MotionConfig } from 'framer-motion';
 import Navbar from './components/Navbar';
 import HomePage from './pages/HomePage';
 import ProjectsPage from './pages/ProjectsPage';
 import ProjectDetailPage from './pages/ProjectDetailPage';
 
 export default function App() {
-  const [darkMode, setDarkMode] = useState(true);
+  // Default to crisp, professional light theme
+  const [darkMode, setDarkMode] = useState(false);
 
   useEffect(() => {
     if (darkMode) document.documentElement.classList.add('dark');
@@ -16,26 +18,21 @@ export default function App() {
 
   return (
     <HelmetProvider>
-      <Router>
-        <div className="bg-gray-50 dark:bg-[#0f172a] text-slate-800 dark:text-slate-300 transition-colors duration-500 font-sans selection:bg-purple-500 selection:text-white min-h-screen">
+      <MotionConfig reducedMotion="user">
+        <Router>
+          <div className="min-h-screen bg-[#FAFBFD] dark:bg-[#0B1120] text-slate-900 dark:text-slate-100 transition-colors duration-300 font-sans selection:bg-blue-600 selection:text-white overflow-x-clip">
+            <Navbar darkMode={darkMode} toggleTheme={() => setDarkMode((prev) => !prev)} />
 
-          {/* Background Blobs */}
-          <div className="fixed inset-0 overflow-hidden pointer-events-none -z-10 hidden dark:block">
-            <div className="absolute top-0 left-1/4 w-96 h-96 bg-purple-500 rounded-full mix-blend-multiply filter blur-[128px] opacity-20 animate-pulse"></div>
-            <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-blue-500 rounded-full mix-blend-multiply filter blur-[128px] opacity-20 animate-pulse"></div>
+            <main>
+              <Routes>
+                <Route path="/" element={<HomePage />} />
+                <Route path="/projects" element={<ProjectsPage />} />
+                <Route path="/project/:id" element={<ProjectDetailPage />} />
+              </Routes>
+            </main>
           </div>
-
-          <Navbar darkMode={darkMode} toggleTheme={() => setDarkMode(!darkMode)} />
-
-          <Routes>
-            <Route path="/" element={<HomePage />} />
-            <Route path="/projects" element={<ProjectsPage />} />
-            <Route path="/project/:id" element={<ProjectDetailPage />} />
-          </Routes>
-
-          {/* Global Footer (mostly in HomePage, but could be shared if needed) */}
-        </div>
-      </Router>
+        </Router>
+      </MotionConfig>
     </HelmetProvider>
   );
 }
